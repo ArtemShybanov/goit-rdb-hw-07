@@ -1,0 +1,57 @@
+USE SalesDataBaseImport;
+
+-- =========================================
+-- Task 1
+-- For table orders extract year, month, and day from date
+-- Show: id, original date, year, month, day
+-- =========================================
+SELECT
+    id,
+    date,
+    YEAR(date) AS year_part,
+    MONTH(date) AS month_part,
+    DAY(date) AS day_part
+FROM orders;
+
+-- =========================================
+-- Task 2
+-- Add one day to date
+-- Show: id, original date, new date
+-- =========================================
+SELECT
+    id,
+    date,
+    DATE_ADD(date, INTERVAL 1 DAY) AS date_plus_1_day
+FROM orders;
+
+-- =========================================
+-- Task 3
+-- Show number of seconds from epoch for date
+-- Show: id, original date, unix timestamp
+-- =========================================
+SELECT
+    id,
+    date,
+    UNIX_TIMESTAMP(date) AS timestamp_seconds
+FROM orders;
+
+-- =========================================
+-- Task 4
+-- Count rows where date is between
+-- 1996-07-10 00:00:00 and 1996-10-08 00:00:00
+-- =========================================
+SELECT
+    COUNT(*) AS rows_count
+FROM orders
+WHERE date BETWEEN '1996-07-10 00:00:00' AND '1996-10-08 00:00:00';
+
+-- =========================================
+-- Task 5
+-- Show id, date, and JSON object
+-- {"id": <row id>, "date": <row date>}
+-- =========================================
+SELECT
+    id,
+    date,
+    JSON_OBJECT('id', id, 'date', date) AS order_json
+FROM orders;
